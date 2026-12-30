@@ -1,4 +1,4 @@
-# Relay Pro | Local first, Vercel second
+# Relay Pro 
 
 Private simulation with fictional data only. No clinical use, emergency dispatch, verified identity, blood compatibility, organ allocation or hospital integration. The web app works without Python, Docker, a VPS or a cloud account. This is a new database. No previous SQLite records are imported.
 
