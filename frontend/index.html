@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Relay · Care network</title
+  ><link rel="stylesheet" href="/style.css" />
+  <header>
+    <b><i>✚</i> Relay</b><span id="user">Care network</span
+    ><button hidden id="logout">Sign out</button>
+  </header>
+  <div class="warning">
+    Simulation only · Use fictional data. For emergencies call local emergency
+    services immediately. No dispatch or guaranteed care.
+  </div>
+  <main>
+    <div id="welcome">
+      <section class="intro">
+        <div class="tag">RELAY / CARE NETWORK</div>
+        <h1>One view of your<br />care network.</h1>
+        <p>
+          Find facilities, coordinate resources and follow each request from
+          handoff to response.
+        </p>
+        <svg viewBox="0 0 440 160" aria-hidden="true">
+          <g stroke="#54bea9" fill="none" stroke-width="1.5">
+            <path
+              d="M16 120H90Q120 120 120 90V68Q120 40 150 40H340Q375 40 375 74V130"
+            />
+            <path
+              stroke-dasharray="5 6"
+              d="M38 16V60H204Q226 60 226 84V118H430"
+            />
+            <circle cx="226" cy="80" r="70" opacity=".28" />
+            <circle cx="226" cy="80" r="52" opacity=".5" />
+          </g>
+          <g fill="#9df4d9">
+            <circle cx="38" cy="60" r="6" />
+            <circle cx="375" cy="118" r="7" />
+            <circle cx="90" cy="120" r="6" />
+            <circle cx="340" cy="40" r="5" />
+            <rect x="192" y="46" width="68" height="68" rx="20" />
+          </g>
+          <path stroke="#0b3740" stroke-width="12" d="M226 60v40M206 80h40" />
+        </svg>
+      </section>
+      <form id="login">
+        <small>PRIVATE WORKSPACE</small>
+        <h1>Welcome back</h1>
+        <p>Enter the access key issued by your network operator.</p>
+        <input
+          type="password"
+          required
+          autocomplete="current-password"
+          placeholder="Access key"
+          aria-label="Access key"
+          id="key"
+        /><button>Sign in →</button>
+      </form>
+    </div>
+    <div id="app" hidden>
+      <nav aria-label="Workspace">
+        <a href="#heading">Overview</a><a href="#requests">Requests</a
+        ><a id="near" href="#network">Facilities</a><a href="#audit">Activity</a
+        ><a href="#lab">Model lab</a>
+      </nav>
+      <div class="desk">
+        <small id="label"></small>
+        <h1 id="heading"></h1>
+        <div id="metrics"></div>
+        <div id="controls"></div>
+        <h2 id="requests">Requests <span id="sync"></span></h2>
+        <div class="row">
+          <input
+            id="search"
+            placeholder="Search tickets or names"
+            aria-label="Search tickets"
+          /><select id="status" aria-label="Request status">
+            <option>All requests</option>
+            <option>Open</option>
+            <option>Pending</option>
+            <option>Acknowledged</option>
+            <option>Finished</option>
+          </select>
+        </div>
+        <div id="jobs"></div>
+        <section id="network">
+          <h2>Nearby facilities</h2>
+          <div id="filters"></div>
+          <div class="grid" id="sites"></div>
+        </section>
+        <details class="extra" id="audit">
+          <summary>Recent account activity</summary>
+          <div id="activity"></div>
+        </details>
+      </div>
+    </div>
+    <details class="extra" id="lab">
+      <summary>Model lab · Synthetic benchmark</summary>
+      <p>
+        32,000 fictional visits · 16 simulated features · No patient data. This
+        model cannot assign priorities in the care desk.
+      </p>
+      <label
+        >Evaluation sample<select id="sample">
+          <option value="test">Held-out simulations</option>
+          <option value="shift">Changed inputs and more missing values</option>
+        </select></label
+      >
+      <div id="results"></div>
+    </details>
+  </main>
+  <dialog>
+    <form id="request">
+      <small id="recipient"></small>
+      <h2>New request</h2>
+      <div id="options"></div>
+      <label
+        >Handoff note<textarea
+          maxlength="1200"
+          id="note"
+          placeholder="Fictional details only"
+        ></textarea>
+      </label>
+      <p>
+        Wait for a response only in simulation. Acknowledgement confirms receipt
+        only.
+      </p>
+      <button>Send request</button>
+      <button type="button" class="alt" id="cancel">Back</button>
+    </form>
+  </dialog>
+  <output hidden></output>
+  <script type="module" src="/app.js"></script>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "relay-pro",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "node backend/local.js",
+    "start": "node backend/local.js",
+    "db": "node backend/manage.js",
+    "test": "node tests/test.cjs",
+    "browser": "node tests/smoke.cjs",
+    "build": "node --check api/relay.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "^158.0.1",
+    "playwright-core": "^1.66.1"
+  }
+}
